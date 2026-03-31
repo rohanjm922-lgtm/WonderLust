@@ -1,0 +1,50 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Shared Trip</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 14px; color:#222; }
+    .container { max-width: 980px; margin: auto; }
+    .hero { border-bottom: 1px solid #eee; padding-bottom: 12px; margin-bottom: 12px; }
+    .itinerary-item { padding: 8px 0; border-bottom: 1px dashed #eee; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <div class="hero">
+      <h1 id="trip-name">Loading...</h1>
+      <p id="trip-desc"></p>
+    </div>
+    <div id="trip-content">
+      <h3>Itinerary</h3>
+      <div id="itinerary"></div>
+    </div>
+  </div>
+
+  <script>
+    const token = "{{ token }}";
+    async function fetchPublic() {
+      const res = await fetch(`/api/public/${token}/`);
+      if (!res.ok) {
+        document.getElementById('trip-name').textContent = 'Error loading trip';
+        return;
+      }
+      const data = await res.json();
+      const trip = data.trip;
+      document.getElementById('trip-name').textContent = trip.name;
+      document.getElementById('trip-desc').textContent = trip.description || '';
+      const itEl = document.getElementById('itinerary');
+      itEl.innerHTML = '';
+      (data.itinerary || []).forEach(i => {
+        const div = document.createElement('div');
+        div.className = 'itinerary-item';
+        div.innerHTML = `<strong>${i.date || ''} ${i.time || ''}</strong> — ${i.title || ''}<div>${i.description || ''}</div>`;
+        itEl.appendChild(div);
+      });
+    }
+    fetchPublic();
+  </script>
+</body>
+</html>

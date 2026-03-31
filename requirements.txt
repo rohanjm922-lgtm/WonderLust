@@ -1,0 +1,11 @@
+Django>=5.0
+djangorestframework>=3.15
+djangorestframework-authtoken
+google-genai
+playwright
+openpyxl
+requests
+channels
+python-dotenv
+psycopg2-binary
+django-cors-headers
